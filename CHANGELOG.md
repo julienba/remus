@@ -7,9 +7,8 @@
 
 ## 0.2.7-SNAPSHOT
 
-- ?
-- ?
-- ?
+- update Rome to 2.2.0
+- :link of an Atom feed with only a "self" link is that link, not nil
 
 ## 0.2.6-SNAPSHOT
 

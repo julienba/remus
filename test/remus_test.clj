@@ -62,6 +62,8 @@
           extra-xml-str "<extra>\n<channelId>\nUCaLlzGqiPE2QRj6sSOawJRg\n</channelId>\n</extra>\n"]
       (is (= extra-xml-str (with-out-str
                              (xml/emit-element (:extra parsed-file)))))
+      (is (= "https://www.youtube.com/channel/UCaLlzGqiPE2QRj6sSOawJRg"
+             (:link parsed-file)))
       (is (= youtube-extra (-> parsed-file
                                :entries
                                first
