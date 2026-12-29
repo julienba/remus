@@ -62,6 +62,8 @@
           extra-xml-str "<extra>\n<channelId>\nUCaLlzGqiPE2QRj6sSOawJRg\n</channelId>\n</extra>\n"]
       (is (= extra-xml-str (with-out-str
                              (xml/emit-element (:extra parsed-file)))))
+      (is (= "https://www.youtube.com/channel/UCaLlzGqiPE2QRj6sSOawJRg"
+             (:link parsed-file)))
       (is (= youtube-extra (-> parsed-file
                                :entries
                                first
@@ -72,3 +74,12 @@
       (is (= "rss_2.0" (:feed-type parsed-file)))
       (is (coll? (:entries parsed-file)))
       (is (nil? (some (fn [[k v]] v) nil-opts))))))
+
+
+(deftest test-atom-self-link-only
+  (let [feed "<feed xmlns=\"http://www.w3.org/2005/Atom\">
+                <title>Test</title>
+                <link rel=\"self\" href=\"http://test/atom.xml\"/>
+              </feed>"]
+    (is (= "http://test/atom.xml"
+           (-> feed .getBytes r/parse :link)))))

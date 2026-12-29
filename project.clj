@@ -24,7 +24,7 @@
 
   :managed-dependencies
   [[org.clojure/clojure "1.10.1"]
-   [com.rometools/rome "1.18.0"]
+   [com.rometools/rome "2.2.0"]
    [org.babashka/http-client "0.4.22"]
    [log4j/log4j "1.2.17"]]
 

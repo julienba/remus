@@ -151,6 +151,20 @@
      :extra          (rome-entry-extra e)}))
 
 
+(defn rome-feed-link
+  "
+  Get the feed's website link. For Atom feeds, Rome 2+
+  returns the `self` link (the feed's own URL) first,
+  so prefer the `alternate` one.
+  "
+  [^SyndFeed f]
+  (or (some (fn [^SyndLink l]
+              (when (= "alternate" (.getRel l))
+                (.getHref l)))
+            (.getLinks f))
+      (.getLink f)))
+
+
 (extend-type SyndFeed
   ToClojure
   (->clj [f]
@@ -166,7 +180,7 @@
      :encoding       (.getEncoding f)
      :feed-type      (.getFeedType f)
      :language       (.getLanguage f)
-     :link           (.getLink f)
+     :link           (rome-feed-link f)
      :published-date (.getPublishedDate f)
      :title          (.getTitle f)
      :uri            (.getUri f)
